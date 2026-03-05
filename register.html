@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 FarmConnect | Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --cream: #f9f7f0;
+            --light-gray: #f5f5f5;
+            --accent-orange: #ff9800;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: var(--cream);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary-green) !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent-orange);
+        }
+        
+        .page-header {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .registration-section {
+            padding: 80px 0;
+        }
+        
+        .registration-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .role-selection {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .role-option {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .role-option:hover {
+            border-color: var(--primary-green);
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+        
+        .role-option.selected {
+            border-color: var(--primary-green);
+            background-color: rgba(46, 125, 50, 0.1);
+        }
+        
+        .role-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-right: 20px;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .form-control-custom {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--accent-orange);
+            border-color: var(--accent-orange);
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #e68900;
+            border-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .benefits-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            border-left: 5px solid var(--primary-green);
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-icon {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .progress-bar-custom {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-green);
+            width: 33%;
+            transition: width 0.3s ease;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            color: #777;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin: 0 auto 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-circle {
+            background-color: var(--primary-green);
+            color: white;
+        }
+        
+        .step.completed .step-circle {
+            background-color: var(--accent-orange);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .step-indicator {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-seedling"></i> FarmConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="problem.html">The Problem</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="how-it-works.html">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market-prices.html">Market Prices</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="register.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Join FarmConnect</h1>
+            <p>Register as a farmer or buyer to start trading directly</p>
+        </div>
+    </div>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+        <div class="container registration-container">
+            <!-- Step Indicators -->
+            <div class="step-indicator">
+                <div class="step active" id="step1-indicator">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Select Role</div>
+                </div>
+                <div class="step" id="step2-indicator">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Account Details</div>
+                </div>
+                <div class="step" id="step3-indicator">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-bar-custom">
+                <div class="progress-fill" id="registration-progress"></div>
+            </div>
+            
+            <!-- Step 1: Role Selection -->
+            <div class="form-step active" id="step1">
+                <div class="role-selection">
+                    <h3 class="text-center mb-4">Select Your Role</h3>
+                    <p class="text-center mb-5">Choose how you want to use FarmConnect. You can always update your profile later.</p>
+                    
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="role-option" id="farmer-option" onclick="selectRole('farmer')">
+                                <div class="role-icon">
+                                    <i class="fas fa-tractor"></i>
+                                </div>
+                                <div>
+                                    <h4>I'm a Farmer</h4>
+                                    <p class="mb-0">Sell your produce directly to buyers at fair prices. Get better returns for your hard work.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6 mb-4">
+                            <div class="role-option" id="buyer-option" onclick="selectRole('buyer')">
+                                <div class="role-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div>
+                                    <h4>I'm a Buyer</h4>
+                                    <p class="mb-0">Buy fresh produce directly from farmers. Get quality products at competitive prices.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary-custom" onclick="nextStep()" id="next-step1" disabled>
+                            Continue <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Benefits Section -->
+                <div class="row mt-5">
+                    <div class="col-lg-6 mb-4">
+                        <div class="benefits-card">
+                            <h4 class="mb-4">Benefits for Farmers</h4>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Better Prices</h6>
+                                    <p class="small mb-0">Receive 85-95% of market price instead of 40-60% through middlemen</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Direct Market Access</h6>
+                                    <p class="small mb-0">Connect with buyers beyond your local area</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Price Transparency</h6>
+                                    <p class="small mb-0">Make informed decisions with real-time market data</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Build Your Reputation</h6>
+                                    <p class="small mb-0">Get rated by buyers and build long-term relationships</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="benefits-card">
+                            <h4 class="mb-4">Benefits for Buyers</h4>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Lower Prices</h6>
+                                    <p class="small mb-0">Pay 20-40% less by buying directly from farmers</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Fresher Produce</h6>
+                                    <p class="small mb-0">Get farm-fresh products with shorter supply chains</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Direct Relationships</h6>
+                                    <p class="small mb-0">Build direct relationships with farmers for consistent supply</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h6>Quality Assurance</h6>
+                                    <p class="small mb-0">Access farmer ratings and reviews to ensure quality</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Registration Form -->
+            <div class="form-step" id="step2">
+                <div class="form-container">
+                    <h3 class="mb-4" id="form-title">Create Your Account</h3>
+                    
+                    <form id="registrationForm">
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control form-control-custom" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control form-control-custom" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Farmer Specific Fields -->
+                        <div id="farmer-fields" style="display: none;">
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="farmName" class="form-label">Farm Name *</label>
+                                    <input type="text" class="form-control form-control-custom" id="farmName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="farmSize" class="form-label">Farm Size (acres)</label>
+                                    <input type="number" class="form-control form-control-custom" id="farmSize" min="0">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="farmLocation" class="form-label">Farm Location *</label>
+                                <input type="text" class="form-control form-control-custom" id="farmLocation" placeholder="City, State">
+                            </div>
+                            <div class="mb-4">
+                                <label for="primaryProducts" class="form-label">Primary Products *</label>
+                                <select class="form-select form-control-custom" id="primaryProducts" multiple>
+                                    <option>Vegetables</option>
+                                    <option>Fruits</option>
+                                    <option>Grains</option>
+                                    <option>Dairy</option>
+                                    <option>Livestock</option>
+                                    <option>Poultry</option>
+                                    <option>Herbs & Spices</option>
+                                </select>
+                                <div class="form-text">Hold Ctrl (or Cmd on Mac) to select multiple items</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Buyer Specific Fields -->
+                        <div id="buyer-fields" style="display: none;">
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessName" class="form-label">Business Name *</label>
+                                    <input type="text" class="form-control form-control-custom" id="businessName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessType" class="form-label">Business Type *</label>
+                                    <select class="form-select form-control-custom" id="businessType">
+                                        <option selected disabled value="">Select business type</option>
+                                        <option>Restaurant/Cafe</option>
+                                        <option>Grocery Store</option>
+                                        <option>Food Processor</option>
+                                        <option>Distributor</option>
+                                        <option>Institution (School/Hospital)</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="businessLocation" class="form-label">Business Location *</label>
+                                <input type="text" class="form-control form-control-custom" id="businessLocation" placeholder="City, State">
+                            </div>
+                            <div class="mb-4">
+                                <label for="productNeeds" class="form-label">Primary Product Needs *</label>
+                                <select class="form-select form-control-custom" id="productNeeds" multiple>
+                                    <option>Vegetables</option>
+                                    <option>Fruits</option>
+                                    <option>Grains</option>
+                                    <option>Dairy</option>
+                                    <option>Meat</option>
+                                    <option>Poultry & Eggs</option>
+                                    <option>Herbs & Spices</option>
+                                </select>
+                                <div class="form-text">Hold Ctrl (or Cmd on Mac) to select multiple items</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Information -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control form-control-custom" id="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control form-control-custom" id="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="address" class="form-label">Address</label>
+                            <input type="text" class="form-control form-control-custom" id="address">
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password *</label>
+                                <input type="password" class="form-control form-control-custom" id="password" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control form-control-custom" id="confirmPassword" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a> *
+                                </label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="newsletter" checked>
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for market updates and tips
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep()">
+                                <i class="fas fa-arrow-left me-2"></i> Back
+                            </button>
+                            <button type="submit" class="btn btn-primary-custom" style="width: auto;">
+                                Create Account <i class="fas fa-user-plus ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Step 3: Registration Complete -->
+            <div class="form-step" id="step3">
+                <div class="form-container text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle fa-5x text-success"></i>
+                    </div>
+                    <h3 class="mb-3">Registration Successful!</h3>
+                    <p class="mb-4" id="welcome-message">Your account has been created successfully. You can now access your dashboard and start using FarmConnect.</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-8 mx-auto">
+                            <div class="benefits-card text-start">
+                                <h5 class="mb-3">Next Steps:</h5>
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Complete Your Profile</h6>
+                                        <p class="small mb-0">Add more details to your profile to increase visibility</p>
+                                    </div>
+                                </div>
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6>Verify Your Email</h6>
+                                        <p class="small mb-0">Check your inbox for a verification email</p>
+                                    </div>
+                                </div>
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6 id="next-action-title">Start Listing Products</h6>
+                                        <p class="small mb-0" id="next-action-desc">Add your first product listing to get started</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="dashboard.html" class="btn btn-primary-custom" style="width: auto;">
+                            <i class="fas fa-tachometer-alt me-2"></i> Go to Dashboard
+                        </a>
+                        <a href="index.html" class="btn btn-outline-secondary" style="width: auto;">
+                            <i class="fas fa-home me-2"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Acceptance of Terms</h6>
+                    <p>By accessing and using FarmConnect, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                    
+                    <h6>2. User Responsibilities</h6>
+                    <p>Users are responsible for maintaining the confidentiality of their account and password and for restricting access to their computer.</p>
+                    
+                    <h6>3. Transaction Terms</h6>
+                    <p>FarmConnect facilitates connections between farmers and buyers but does not participate in transactions directly. Users are responsible for their own transactions.</p>
+                    
+                    <h6>4. Limitation of Liability</h6>
+                    <p>FarmConnect shall not be liable for any indirect, incidental, special, consequential or punitive damages resulting from your use of the platform.</p>
+                    
+                    <h6>5. Changes to Terms</h6>
+                    <p>We reserve the right to modify these terms at any time. We will notify users of any material changes via email or platform notification.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Information We Collect</h6>
+                    <p>We collect information you provide directly to us, such as when you create an account, update your profile, or communicate with other users.</p>
+                    
+                    <h6>2. How We Use Your Information</h6>
+                    <p>We use the information we collect to provide, maintain, and improve our services, to communicate with you, and to personalize your experience.</p>
+                    
+                    <h6>3. Information Sharing</h6>
+                    <p>We do not sell your personal information. We share information only as necessary to facilitate connections between farmers and buyers on our platform.</p>
+                    
+                    <h6>4. Data Security</h6>
+                    <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access or disclosure.</p>
+                    
+                    <h6>5. Your Choices</h6>
+                    <p>You can update your account information and communication preferences at any time through your account settings.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-seedling"></i> FarmConnect
+                    </div>
+                    <p>Connecting farmers directly to markets for fair, transparent agricultural trade.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="problem.html">The Problem</a>
+                        <a href="features.html">Features</a>
+                        <a href="how-it-works.html">How It Works</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">For Users</h5>
+                    <div class="footer-links">
+                        <a href="register.html?role=farmer">Farmers</a>
+                        <a href="register.html?role=buyer">Buyers</a>
+                        <a href="market-prices.html">Market Prices</a>
+                        <a href="dashboard.html">Dashboard</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Contact Us</h5>
+                    <div class="footer-links">
+                        <a href="contact.html"><i class="fas fa-envelope me-2"></i> support@farmconnect.com</a>
+                        <a href="contact.html"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</a>
+                        <a href="contact.html"><i class="fas fa-map-marker-alt me-2"></i> Agricultural Trade Center</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FarmConnect. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedRole = '';
+        let currentStep = 1;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'register.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Check for role parameter in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const roleParam = urlParams.get('role');
+            if (roleParam === 'farmer' || roleParam === 'buyer') {
+                selectRole(roleParam);
+                nextStep();
+            }
+            
+            // Setup form submission
+            document.getElementById('registrationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                completeRegistration();
+            });
+        });
+        
+        function selectRole(role) {
+            selectedRole = role;
+            
+            // Update UI for selected role
+            const farmerOption = document.getElementById('farmer-option');
+            const buyerOption = document.getElementById('buyer-option');
+            const nextButton = document.getElementById('next-step1');
+            
+            if (role === 'farmer') {
+                farmerOption.classList.add('selected');
+                buyerOption.classList.remove('selected');
+                nextButton.disabled = false;
+            } else if (role === 'buyer') {
+                buyerOption.classList.add('selected');
+                farmerOption.classList.remove('selected');
+                nextButton.disabled = false;
+            }
+        }
+        
+        function nextStep() {
+            if (currentStep === 1 && !selectedRole) {
+                alert('Please select your role first!');
+                return;
+            }
+            
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+            
+            // Show next step
+            currentStep++;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('active');
+            
+            // Update progress bar
+            const progressPercent = (currentStep - 1) * 33;
+            document.getElementById('registration-progress').style.width = `${progressPercent}%`;
+            
+            // Update step indicators
+            for (let i = 1; i < currentStep; i++) {
+                document.getElementById(`step${i}-indicator`).classList.add('completed');
+                document.getElementById(`step${i}-indicator`).classList.remove('active');
+            }
+            
+            // Setup step 2 if needed
+            if (currentStep === 2) {
+                setupStep2();
+            }
+        }
+        
+        function prevStep() {
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('completed');
+            
+            // Show previous step
+            currentStep--;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('active');
+            
+            // Update progress bar
+            const progressPercent = (currentStep - 1) * 33;
+            document.getElementById('registration-progress').style.width = `${progressPercent}%`;
+        }
+        
+        function setupStep2() {
+            // Update form title based on role
+            const formTitle = document.getElementById('form-title');
+            const farmerFields = document.getElementById('farmer-fields');
+            const buyerFields = document.getElementById('buyer-fields');
+            
+            if (selectedRole === 'farmer') {
+                formTitle.textContent = 'Register as a Farmer';
+                farmerFields.style.display = 'block';
+                buyerFields.style.display = 'none';
+            } else if (selectedRole === 'buyer') {
+                formTitle.textContent = 'Register as a Buyer';
+                farmerFields.style.display = 'none';
+                buyerFields.style.display = 'block';
+            }
+        }
+        
+        function completeRegistration() {
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            
+            // Validate passwords match
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Store user data in localStorage (simulating registration)
+            const userData = {
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                role: selectedRole,
+                registeredAt: new Date().toISOString()
+            };
+            
+            if (selectedRole === 'farmer') {
+                userData.farmName = document.getElementById('farmName').value;
+                userData.farmLocation = document.getElementById('farmLocation').value;
+            } else if (selectedRole === 'buyer') {
+                userData.businessName = document.getElementById('businessName').value;
+                userData.businessType = document.getElementById('businessType').value;
+            }
+            
+            localStorage.setItem('farmConnectUser', JSON.stringify(userData));
+            
+            // Update welcome message
+            const welcomeMessage = document.getElementById('welcome-message');
+            const nextActionTitle = document.getElementById('next-action-title');
+            const nextActionDesc = document.getElementById('next-action-desc');
+            
+            if (selectedRole === 'farmer') {
+                welcomeMessage.textContent = `Welcome to FarmConnect, ${firstName}! Your farmer account has been created. You can now start listing your products and connecting with buyers.`;
+                nextActionTitle.textContent = 'Start Listing Products';
+                nextActionDesc.textContent = 'Add your first product listing to get started';
+            } else {
+                welcomeMessage.textContent = `Welcome to FarmConnect, ${firstName}! Your buyer account has been created. You can now browse produce, compare prices, and connect with farmers.`;
+                nextActionTitle.textContent = 'Browse Available Produce';
+                nextActionDesc.textContent = 'Start exploring products from local farmers';
+            }
+            
+            // Move to step 3
+            nextStep();
+        }
+    </script>
+</body>
+</html>

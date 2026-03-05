@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 FarmConnect | The Problem</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --cream: #f9f7f0;
+            --light-gray: #f5f5f5;
+            --accent-orange: #ff9800;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: var(--cream);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary-green) !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent-orange);
+        }
+        
+        .page-header {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .problem-section {
+            padding: 80px 0;
+        }
+        
+        .problem-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .problem-icon {
+            font-size: 3rem;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        
+        .stats-counter {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .stats-counter h3 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        
+        .solution-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            border-left: 5px solid var(--primary-green);
+        }
+        
+        .solution-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th {
+            background-color: var(--light-green);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .comparison-table .good {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--dark-green);
+            font-weight: 600;
+        }
+        
+        .comparison-table .bad {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 60px 0 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-seedling"></i> FarmConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="problem.html">The Problem</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="how-it-works.html">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market-prices.html">Market Prices</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>The Problem We're Solving</h1>
+            <p>Understanding the challenges in traditional agricultural trade and how FarmConnect provides solutions</p>
+        </div>
+    </div>
+
+    <!-- Main Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="problem-card">
+                        <div class="problem-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h2>The Middlemen Dilemma</h2>
+                        <p class="lead">Many farmers depend on middlemen to sell their produce, resulting in very low prices and unfair profits. Middlemen control market information, making it difficult for farmers to know the real value of their products.</p>
+                        <p>Buyers such as food businesses and retailers also struggle to find farmers directly and end up paying higher prices. Without a solution, farmers continue to suffer financial losses, and food prices remain unstable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <h2 class="text-center mb-5" style="font-size: 2.2rem;">The Impact of Traditional Supply Chains</h2>
+            <div class="row mb-5">
+                <div class="col-md-3 stats-counter">
+                    <h3>40-60%</h3>
+                    <p>Lower prices farmers receive due to middlemen</p>
+                </div>
+                <div class="col-md-3 stats-counter">
+                    <h3>60%</h3>
+                    <p>Of farmers lack direct market access</p>
+                </div>
+                <div class="col-md-3 stats-counter">
+                    <h3>30-50%</h3>
+                    <p>Price markup added by intermediaries</p>
+                </div>
+                <div class="col-md-3 stats-counter">
+                    <h3>20-30%</h3>
+                    <p>Produce waste due to supply chain inefficiencies</p>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <h2 class="text-center mb-5" style="font-size: 2.2rem;">Traditional vs. FarmConnect Model</h2>
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Traditional Model</th>
+                                <th>FarmConnect Model</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Price Farmers Receive</td>
+                                <td class="bad">40-60% of market price</td>
+                                <td class="good">85-95% of market price</td>
+                            </tr>
+                            <tr>
+                                <td>Price Buyers Pay</td>
+                                <td class="bad">30-50% markup</td>
+                                <td class="good">5-15% service fee</td>
+                            </tr>
+                            <tr>
+                                <td>Market Information</td>
+                                <td class="bad">Controlled by middlemen</td>
+                                <td class="good">Transparent to all</td>
+                            </tr>
+                            <tr>
+                                <td>Supply Chain Length</td>
+                                <td class="bad">4-6 intermediaries</td>
+                                <td class="good">Direct connection</td>
+                            </tr>
+                            <tr>
+                                <td>Produce Freshness</td>
+                                <td class="bad">3-7 days to market</td>
+                                <td class="good">1-2 days to market</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Solution Section -->
+            <h2 class="text-center mb-5" style="font-size: 2.2rem;">How FarmConnect Solves These Problems</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Direct Connections</h3>
+                        <p>Eliminate middlemen by connecting farmers directly with buyers, ensuring fair prices for both parties.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Price Transparency</h3>
+                        <p>Provide real-time market data so farmers know the true value of their produce and buyers pay fair prices.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="solution-card">
+                        <div class="solution-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Efficient Supply Chain</h3>
+                        <p>Reduce time from farm to market, ensuring fresher produce and less waste throughout the supply chain.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-seedling"></i> FarmConnect
+                    </div>
+                    <p>Connecting farmers directly to markets for fair, transparent agricultural trade.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="problem.html">The Problem</a>
+                        <a href="features.html">Features</a>
+                        <a href="how-it-works.html">How It Works</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">For Users</h5>
+                    <div class="footer-links">
+                        <a href="register.html?role=farmer">Farmers</a>
+                        <a href="register.html?role=buyer">Buyers</a>
+                        <a href="market-prices.html">Market Prices</a>
+                        <a href="dashboard.html">Dashboard</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Contact Us</h5>
+                    <div class="footer-links">
+                        <a href="contact.html"><i class="fas fa-envelope me-2"></i> support@farmconnect.com</a>
+                        <a href="contact.html"><i class="fas fa-phone me-2"></i> +2347033990762</a>
+                        <a href="contact.html"><i class="fas fa-map-marker-alt me-2"></i> Agricultural Trade Center</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FarmConnect. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === 'problem.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

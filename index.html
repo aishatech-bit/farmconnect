@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 FarmConnect | Home - Direct Farmer to Market Platform</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --dark-green: #1b5e20;
+            --cream: #f9f7f0;
+            --light-gray: #f5f5f5;
+            --accent-orange: #ff9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: var(--cream);
+            line-height: 1.6;
+        }
+         h1{
+            color: white;
+         }
+         h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary-green) !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent-orange);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.8)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--accent-orange);
+            border-color: var(--accent-orange);
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #e68900;
+            border-color: #e68900;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: white;
+            color: var(--primary-green);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-orange);
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-green);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        .problem-section {
+            background-color: #f8f9fa;
+            padding: 100px 0;
+        }
+        
+        .problem-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid #dc3545;
+        }
+        
+        .how-it-works-section {
+            padding: 100px 0;
+        }
+        
+        .step-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .step-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin: 20px 0;
+        }
+        
+        .cta-section {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.9)), url('https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .role-selector {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .role-option {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .role-option:hover {
+            border-color: var(--primary-green);
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+        
+        .role-option.selected {
+            border-color: var(--primary-green);
+            background-color: rgba(46, 125, 50, 0.1);
+        }
+        
+        .role-icon {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-right: 20px;
+        }
+        
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .stats-counter {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .stats-counter h3 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        
+        .stats-counter p {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-section {
+            padding: 80px 0;
+            min-height: 70vh;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-green);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .produce-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .produce-table th {
+            background-color: var(--light-green);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .produce-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .produce-table tr:hover {
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-control-custom {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+        }
+        
+        .page-header {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .market-price-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--accent-orange);
+        }
+        
+        .market-price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .price-up {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        
+        .price-down {
+            color: #f44336;
+            font-weight: 600;
+        }
+        
+        .price-neutral {
+            color: #757575;
+            font-weight: 600;
+        }
+        
+        .contact-info-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-seedling"></i> FarmConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="problem.html">The Problem</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="features.html">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="how-it-works.html">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market-prices.html">Market Prices</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Welcome Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="hero-title">Connecting Farmers Directly to Markets</h1>
+                    <p class="hero-subtitle">Empowering farmers with fair prices and connecting buyers to fresh, quality produce. No middlemen, no unfair profits – just direct, transparent trade.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="register.html?role=farmer" class="btn btn-primary-custom">
+                            <i class="fas fa-tractor me-2"></i> I'm a Farmer
+                        </a>
+                        <a href="register.html?role=buyer" class="btn btn-outline-custom">
+                            <i class="fas fa-store me-2"></i> I'm a Buyer
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="FarmConnect Platform" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats Section -->
+    <section class="py-5" style="background-color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 stats-counter">
+                    <h3>1,250+</h3>
+                    <p>Farmers Connected</p>
+                </div>
+                <div class="col-md-3 stats-counter">
+                    <h3>3,400+</h3>
+                    <p>Buyers Registered</p>
+                </div>
+                <div class="col-md-3 stats-counter">
+                    <h3>$2.1M+</h3>
+                    <p>Trade Volume</p>
+                </div>
+                <div class="col-md-3 stats-counter">
+                    <h3>40%</h3>
+                    <p>Better Prices for Farmers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Sections -->
+    <section class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title text-center">Why Choose FarmConnect</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Direct Connection</h3>
+                        <p>Farmers connect directly with buyers, eliminating middlemen and ensuring fair pricing for all parties.</p>
+                        <a href="features.html" class="btn btn-link" style="color: var(--primary-green);">Learn More →</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Price Transparency</h3>
+                        <p>Real-time market prices help farmers and buyers make informed decisions based on current market trends.</p>
+                        <a href="market-prices.html" class="btn btn-link" style="color: var(--primary-green);">View Prices →</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Fresh Produce</h3>
+                        <p>Buyers get access to fresh, quality produce directly from farmers at competitive prices.</p>
+                        <a href="how-it-works.html" class="btn btn-link" style="color: var(--primary-green);">See How →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to Get Started?</h2>
+            <p class="cta-subtitle">Join our platform today and experience fair, transparent agricultural trade. Choose your role below to begin your journey.</p>
+            
+            <div class="row mt-5">
+                <div class="col-md-6 mb-4">
+                    <div class="role-option h-100" onclick="window.location.href='register.html?role=farmer'">
+                        <div class="role-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <div>
+                            <h4>I'm a Farmer</h4>
+                            <p class="mb-0">Sell your produce directly to buyers at fair prices. Get better returns for your hard work.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="role-option h-100" onclick="window.location.href='register.html?role=buyer'">
+                        <div class="role-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div>
+                            <h4>I'm a Buyer</h4>
+                            <p class="mb-0">Buy fresh produce directly from farmers. Get quality products at competitive prices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-seedling"></i> FarmConnect
+                    </div>
+                    <p>Connecting farmers directly to markets for fair, transparent agricultural trade. Empowering farmers, serving buyers, eliminating middlemen.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="problem.html">The Problem</a>
+                        <a href="features.html">Features</a>
+                        <a href="how-it-works.html">How It Works</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">For Users</h5>
+                    <div class="footer-links">
+                        <a href="register.html?role=farmer">Farmers</a>
+                        <a href="register.html?role=buyer">Buyers</a>
+                        <a href="market-prices.html">Market Prices</a>
+                        <a href="dashboard.html">Dashboard</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-3">Contact Us</h5>
+                    <div class="footer-links">
+                        <a href="contact.html"><i class="fas fa-envelope me-2"></i> support@farmconnect.com</a>
+                        <a href="contact.html"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</a>
+                        <a href="contact.html"><i class="fas fa-map-marker-alt me-2"></i> Agricultural Trade Center</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 FarmConnect. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for farmers
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow');
+                    navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                } else {
+                    navbar.classList.remove('shadow');
+                    navbar.style.backgroundColor = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
